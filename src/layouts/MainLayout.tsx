@@ -14,6 +14,7 @@ import {
   DesktopOutlined,
   LineChartOutlined,
   BarChartOutlined,
+  RocketOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { generateAlerts } from '../mock/airQualityData';
@@ -49,6 +50,7 @@ function MainLayout({ children }: MainLayoutProps) {
     if (path === '/health') return '健康影响评估';
     if (path === '/analysis') return '数据分析';
     if (path === '/bigscreen') return '可视化大屏';
+    if (path === '/game') return '赛博朋克矿工';
     return '空气质量分析';
   };
 
@@ -56,7 +58,7 @@ function MainLayout({ children }: MainLayoutProps) {
   const getBreadcrumbItems = () => {
     const items = [{ title: '首页', href: '/' }];
     const path = location.pathname;
-    
+
     if (path === '/dashboard') {
       items.push({ title: '仪表板', href: '/dashboard' });
     } else if (path === '/map') {
@@ -69,8 +71,10 @@ function MainLayout({ children }: MainLayoutProps) {
       items.push({ title: '数据分析', href: '/analysis' });
     } else if (path === '/bigscreen') {
       items.push({ title: '可视化大屏', href: '/bigscreen' });
+    } else if (path === '/game') {
+      items.push({ title: '赛博朋克矿工', href: '/game' });
     }
-    
+
     return items;
   };
 
@@ -136,6 +140,11 @@ function MainLayout({ children }: MainLayoutProps) {
               key: 'health',
               icon: <HeartOutlined />,
               label: <Link to="/health">健康影响评估</Link>,
+            },
+            {
+              key: 'game',
+              icon: <RocketOutlined />,
+              label: <Link to="/game">赛博朋克矿工</Link>,
             },
           ]}
         />

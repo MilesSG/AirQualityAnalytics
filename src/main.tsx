@@ -10,6 +10,7 @@ import HistoricalAnalysis from './pages/historical'
 import HealthAssessment from './pages/health'
 import DataAnalysis from './pages/analysis'
 import BigScreen from './pages/bigscreen'
+import CyberpunkGame from './pages/game'
 
 import './style.css'
 
@@ -26,6 +27,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
             <Route path="health" element={<HealthAssessment />} />
             <Route path="analysis" element={<DataAnalysis />} />
             <Route path="bigscreen" element={<BigScreen />} />
+            <Route path="game" element={<CyberpunkGame />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>
         </Routes>
